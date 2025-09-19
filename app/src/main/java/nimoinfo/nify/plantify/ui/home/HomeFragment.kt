@@ -2,86 +2,83 @@ package nimoinfo.nify.plantify.ui.home
 
 import android.os.Bundle
 import android.os.Looper
+import android.os.Handler
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.viewpager.widget.ViewPager
 import nimoinfo.nify.plantify.databinding.FragmentFirstBinding
+import nimoinfo.nify.plantify.ui.adapter.CommonItemAdapter
 import nimoinfo.nify.plantify.ui.adapter.ImageSliderAdapter
-import nimoinfo.nify.plantify.ui.adapter.ItemAdapter
-import nimoinfo.nify.plantify.ui.data.Plant
 import nimoinfo.nify.plantify.ui.utils.MasterDataUtils
 import nimoinfo.nify.plantify.ui.utils.MasterDataUtils.viewPagerImage
 
 
 class HomeFragment : Fragment() {
 
-    private var _binding: FragmentFirstBinding? = null
-    private val binding get() = _binding!!
-    private lateinit var itemAdapter: ItemAdapter
-    private lateinit var imageSliderAdapter: ImageSliderAdapter
-    private lateinit var itemList: ArrayList<Plant>
-    private lateinit var viewPager: ViewPager
-    private var currentPage = 0
-    private val handler = android.os.Handler(Looper.getMainLooper())
-    private val delay: Long = 3000 // 3 seconds
-    private val runnable: Runnable = object : Runnable {
-        override fun run() {
-            val totalItems = imageSliderAdapter.count
-            currentPage = (currentPage + 1) % totalItems
-            binding.viewPager.setCurrentItem(currentPage, true)
-            handler.postDelayed(this, delay)
-        }
-    }
+    private lateinit var binding: FragmentFirstBinding
+    private lateinit var itemAdapter: CommonItemAdapter
+    private val handler = Handler(Looper.getMainLooper())
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
 
-        _binding = FragmentFirstBinding.inflate(inflater, container, false)
+        binding = FragmentFirstBinding.inflate(inflater, container, false)
         return binding.root
-
-
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val recyclerView = binding.recyclerView
-        recyclerView.layoutManager = LinearLayoutManager(requireContext())
+        binding.viewPager.adapter =
+            ImageSliderAdapter(requireContext(), viewPagerImage(),
+        startAutoScroll())
 
-
-        itemAdapter =
-            ItemAdapter(
-                requireContext(),
-                itemList = MasterDataUtils.Contextlist(requireContext()),
-                ItemAdapter.OnClickListener { itemData, clickType ->
-                })
-        imageSliderAdapter = ImageSliderAdapter(
-            requireContext(), imageList = viewPagerImage()
+        binding.recyclerViewExclusiveoffer.layoutManager = LinearLayoutManager(
+            requireContext(),
+            LinearLayoutManager.HORIZONTAL, false
         )
+        itemAdapter = CommonItemAdapter(
+            requireContext(),
+            MasterDataUtils.Contextlist(requireContext()),
+            CommonItemAdapter.OnClickListener { itemAdapter, clickType ->
 
-        binding.recyclerView.adapter = itemAdapter
-        binding.viewPager.adapter = imageSliderAdapter
+            })
+        binding.recyclerViewExclusiveoffer.adapter = itemAdapter
+
+        binding.recyclerViewBestSelling.layoutManager = LinearLayoutManager(
+            requireContext(),
+            LinearLayoutManager.HORIZONTAL, false
+        )
+        itemAdapter = CommonItemAdapter(
+            requireContext(),
+            MasterDataUtils.Contextlist(requireContext()),
+            CommonItemAdapter.OnClickListener { itemAdapter, clickType ->
+
+            })
+        binding.recyclerViewBestSelling.adapter = itemAdapter
+
     }
 
-    override fun onResume() {
-        super.onResume()
-        handler.postDelayed(runnable, delay)
+    private fun startAutoScroll() {
+        var currentPage = 0
+        var runnable: Runnable? = null
+        runnable = object : Runnable {
+            override fun run() {
+                if (viewPagerImage().isNotEmpty()) {
+                    currentPage =
+                        (currentPage + 1) % MasterDataUtils.viewPagerImage().size
+                    binding.viewPager.setCurrentItem(currentPage, true)
+                    handler.postDelayed(this, 4000)
+                }
+            }
+        }
+        handler.postDelayed(runnable, 4000)
     }
-
-    override fun onPause() {
-        super.onPause()
-        handler.removeCallbacks(runnable)
-    }
-
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null
     }
-
 }

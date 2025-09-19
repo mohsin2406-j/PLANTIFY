@@ -8,11 +8,11 @@ import android.widget.ImageView
 import com.bumptech.glide.Glide
 import androidx.viewpager.widget.PagerAdapter
 import nimoinfo.nify.plantify.R
-import nimoinfo.nify.plantify.ui.utils.MasterDataUtils
 
 class ImageSliderAdapter(
     private val context: Context,
     private var imageList: ArrayList<String>,
+    startAutoScroll: Unit,
 ) : PagerAdapter() {
 
     override fun getCount(): Int = imageList.size

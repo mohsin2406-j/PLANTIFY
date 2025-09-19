@@ -16,7 +16,7 @@ class SplashActivity : AppCompatActivity() {
         setContentView(R.layout.activity_splash)
         Handler(Looper.getMainLooper()).postDelayed({
             if (PreferenceHelper.isUserLoggedIn(this)) {
-                if (PreferenceHelper.getOnBoardingShow(this) == "true") {
+                if (PreferenceHelper.getOnBoardingShow(this)) {
                     startActivity(Intent(this, HomeMainActivity::class.java))
                 }else{
                     startActivity(Intent(this, LoginActivity::class.java))
@@ -24,7 +24,6 @@ class SplashActivity : AppCompatActivity() {
             }else{
                 startActivity(Intent(this, OnboardingActivity::class.java))
             }
-
             finish()
         },2000)
     }

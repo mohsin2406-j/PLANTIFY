@@ -36,13 +36,14 @@ class PreferenceHelper {
             return userEmail != null && userEmail != VERSION_NAME
         }
 
-        fun getOnBoardingShow(context: Context): String? {
-            return getSharedPrefs(context).getString(KEY_ONBOARDING_SHOW, VERSION_NAME)
+        fun getOnBoardingShow(context: Context): Boolean {
+            return getSharedPrefs(context).getBoolean(KEY_ONBOARDING_SHOW, false)
+        }
+        fun setOnBoardingShow(context: Context, OnBoarding: Boolean) {
+            getSharedPrefs(context).edit().putBoolean(KEY_ONBOARDING_SHOW, OnBoarding).commit()
         }
 
-        fun setOnBoardingShow(context: Context, show: String?) {
-            getSharedPrefs(context).edit().putString(KEY_ONBOARDING_SHOW, show).commit()
-        }
+
 
         /*fun saveProfileData(context: Context, profile: ProfileData?) {
             getSharedPrefs(context).edit {
@@ -88,10 +89,14 @@ class PreferenceHelper {
                 prefs.getFloat(KEY_LAST_LATITUDE, 0f).toDouble(),
                 prefs.getFloat(KEY_LAST_LONGITUDE, 0f).toDouble(),
             )
-        }*/
+        }
+        */
+
 
         fun clear(context: Context) {
             getSharedPrefs(context).edit().clear().commit()
         }
+
     }
+
 }

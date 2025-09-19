@@ -57,4 +57,5 @@ dependencies {
     implementation("com.google.firebase:firebase-auth:23.2.1")
     implementation("androidx.viewpager:viewpager:1.1.0")
     implementation("com.makeramen:roundedimageview:2.3.0")
+    implementation("de.hdodenhof:circleimageview:3.1.0")
 }

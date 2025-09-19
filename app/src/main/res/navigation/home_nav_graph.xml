@@ -3,14 +3,27 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/HomeFragment">
+    app:startDestination="@id/Navigation_Home">
 
     <fragment
-        android:id="@+id/HomeFragment"
+        android:id="@+id/Navigation_Home"
         android:name="nimoinfo.nify.plantify.ui.home.HomeFragment"
-        android:label="@string/first_fragment_label"
-        tools:layout="@layout/fragment_login">
-
-    </fragment>
+        android:label="@string/Home"
+        tools:layout="@layout/fragment_first"/>
+    <fragment
+        android:id="@+id/Navigation_Cart"
+        android:name="nimoinfo.nify.plantify.ui.cart.CartFragment"
+        android:label="@string/Cart"
+        tools:layout="@layout/fragment_cart"/>
+    <fragment
+        android:id="@+id/Navigation_Like"
+        android:name="nimoinfo.nify.plantify.ui.like.LikeFragment"
+        android:label="@string/Like"
+        tools:layout="@layout/fragment_like"/>
+    <fragment
+        android:id="@+id/Navigation_Account"
+        android:name="nimoinfo.nify.plantify.ui.account.AccountFragment"
+        android:label="@string/Account"
+        tools:layout="@layout/fragment_account"/>
 
 </navigation>
