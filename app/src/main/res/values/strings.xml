@@ -20,7 +20,28 @@
     <string name="enter_password">Enter Password</string>
     <string name="enter_confirm_password">Enter Confirm Password</string>
     <string name="str_login">Login</string>
+    <string name="str_log_out">Log out</string>
     <string name="str_dont_have_account">You Don\'t Have An Account</string>
     <string name="str_do_you_have_account">Do You Have An Account</string>
     <string name="str_sign_up">SignUp</string>
+    <string name="Home">Home</string>
+    <string name="Cart">Cart</string>
+    <string name="Like">Like</string>
+    <string name="Account">Account</string>
+    <string name="action_Home">Home</string>
+    <string name="action_Like">Like</string>
+    <string name="action_Account">Account</string>
+    <string name="action_Cart">Cart</string>
+
+    <string name="str_or">Or</string>
+    <string name="str_orders">Orders</string>
+    <string name="str_delivery_address">Delivery Address</string>
+    <string name="str_customer_support">Customer Support</string>
+    <string name="str_help">Help</string>
+    <string name="str_about">About</string>
+    <string name="str_terms_conditions" translatable="false">Terms &amp; Conditions</string>
+    <string name="str_continue_with_google">Continue With Google</string>
+    <!-- TODO: Remove or change this placeholder text -->
+
+
 </resources>

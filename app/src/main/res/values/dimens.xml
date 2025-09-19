@@ -4,6 +4,7 @@
     <dimen name="default_image_size_96dp">96dp</dimen>
     <dimen name="margin_48">48dp</dimen>
     <dimen name="margin_8">8dp</dimen>
+    <dimen name="margin_9">9dp</dimen>
     <dimen name="margin_15">15dp</dimen>
     <dimen name="margin_20">20dp</dimen>
     <dimen name="margin_30">30dp</dimen>
@@ -82,6 +83,7 @@
     <dimen name="default_image_size_54dp">54dp</dimen>
     <dimen name="default_image_size_small">48dp</dimen>
     <dimen name="default_image_size_32dp">32dp</dimen>
+    <dimen name="default_image_size_24dp">24dp</dimen>
     <dimen name="default_image_icon_medium">24dp</dimen>
     <dimen name="default_image_icon_small">18dp</dimen>
     <dimen name="progress_bar_height">4dp</dimen>
